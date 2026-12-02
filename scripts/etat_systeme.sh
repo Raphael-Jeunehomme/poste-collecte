@@ -1,9 +1,3 @@
-#!/bin/bash
-# Rapport d'état système horodaté.
-# Le dossier de rapports est calculé à partir de l'emplacement du script :
-# le script est dans scripts/, et rapports-collecte/ est à la racine du projet.
-# Usage : ./scripts/etat_systeme.sh   (ou ./etat_systeme.sh depuis scripts/)
-
 # Dossier où se trouve le script (scripts/), chemin absolu
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
