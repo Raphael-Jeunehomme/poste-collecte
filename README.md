@@ -11,7 +11,7 @@ poste-collecte/
 └── rapports-collecte/
 ```
 
-Pour installer le poste-collecte sur votre machine il suffit de cloner le depot avec cette commande:
+Pour installer Poste-Collecte sur votre machine, il suffit de cloner le dépôt à l’aide de cette commande (instructions détaillées dans docs/installation.md) :
 
 git clone https://github.com/Raphael-Jeunehomme/poste-collecte.git
 
