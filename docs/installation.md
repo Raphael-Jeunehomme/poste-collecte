@@ -46,7 +46,7 @@ chmod +x scripts/etat_systeme.sh
 6. Lancer le script
 
 ```bash
-./scripts/etat_systeme.sh rapports-collecte
+./scripts/etat_systeme.sh
 ```
 
 Le chemin du rapport créé s'affiche à la fin.
