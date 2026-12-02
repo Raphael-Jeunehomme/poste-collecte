@@ -1,13 +1,19 @@
 #!/bin/bash
-# Rapport d'état système horodaté
-# Usage : ./etat_systeme.sh
+# Rapport d'état système horodaté.
+# Le dossier de rapports est calculé à partir de l'emplacement du script :
+# le script est dans scripts/, et rapports-collecte/ est à la racine du projet.
+# Usage : ./scripts/etat_systeme.sh   (ou ./etat_systeme.sh depuis scripts/)
 
-# Dossier de destination fixe : ~/poste-collecte/rapports-collecte
-DOSSIER="$HOME/poste-collecte/rapports-collecte"
+# Dossier où se trouve le script (scripts/), chemin absolu
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Crée le dossier de rapports s'il n'existe pas, puis récupère son chemin absolu
+mkdir -p "$SCRIPT_DIR/../rapports-collecte"
+DOSSIER="$(cd "$SCRIPT_DIR/../rapports-collecte" && pwd)"
 
 # Vérifie que le dossier existe et est accessible en écriture
-if [ ! -d "$DOSSIER" ] || [ ! -w "$DOSSIER" ]; then
-    echo "Erreur : dossier '$DOSSIER' absent ou non accessible en écriture" >&2
+if [ -z "$DOSSIER" ] || [ ! -d "$DOSSIER" ] || [ ! -w "$DOSSIER" ]; then
+    echo "Erreur : dossier de rapports absent ou non accessible en écriture" >&2
     exit 1
 fi
 
