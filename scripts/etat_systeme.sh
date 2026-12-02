@@ -1,50 +1,51 @@
 #!/bin/bash
-# Rapport d'état système horodaté.
-# Usage : ./etat_systeme.sh <dossier>
+# Rapport d'état système horodaté
+# Usage : ./etat_systeme.sh
 
-# Vérification de l'argument et du dossier
-if [ $# -ne 1 ]; then
-    echo "Usage : $0 <dossier>" >&2
-    exit 1
-fi
+# Dossier de destination fixe : ~/poste-collecte/rapports-collecte
+DOSSIER="$HOME/poste-collecte/rapports-collecte"
 
-DOSSIER="$1"
+# Vérifie que le dossier existe et est accessible en écriture
 if [ ! -d "$DOSSIER" ] || [ ! -w "$DOSSIER" ]; then
-    echo "Erreur : '$DOSSIER' absent ou non accessible en écriture" >&2
+    echo "Erreur : dossier '$DOSSIER' absent ou non accessible en écriture" >&2
     exit 1
 fi
 
-# Nom du fichier horodaté
 RAPPORT="$DOSSIER/etat_$(date +%Y%m%d_%H%M%S).txt"
+GW=$(ip route | awk '/default/ {print $3; exit}')
 
-# Écriture du rapport
 {
-    echo "=== Identification ==="
+    # Identification
+    echo "== Identification =="
     echo "Hôte : $(hostname)"
     echo "Utilisateur : $(whoami)"
     echo "Date : $(date)"
     echo "Architecture : $(uname -m)"
 
-    echo "=== Système ==="
+    # Système
+    echo "== Système =="
     echo "Noyau : $(uname -r)"
     echo "Uptime : $(uptime -p)"
 
-    echo "=== Ressources ==="
+    # Ressources
+    echo "== Ressources =="
     df -h /
     free -h
 
-    echo "=== Réseau ==="
+    # Réseau
+    echo "== Réseau =="
     ip -4 -br addr
-    GW=$(ip route | awk '/default/ {print $3; exit}')
     echo "Passerelle : $GW"
     echo "DNS : $(awk '/^nameserver/ {print $2}' /etc/resolv.conf | tr '\n' ' ')"
 
-    echo "=== Connectivité ==="
-    ping -c 1 -W 2 "$GW" > /dev/null 2>&1 && echo "Passerelle : OK" || echo "Passerelle : ÉCHEC"
-    ping -c 1 -W 2 8.8.8.8 > /dev/null 2>&1 && echo "Internet : OK" || echo "Internet : ÉCHEC"
-    getent hosts example.com > /dev/null 2>&1 && echo "DNS : OK" || echo "DNS : ÉCHEC"
+    # Connectivité
+    echo "== Connectivité =="
+    ping -c 1 -W 2 "$GW" >/dev/null 2>&1 && echo "Passerelle : OK" || echo "Passerelle : ÉCHEC"
+    ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1 && echo "Internet : OK" || echo "Internet : ÉCHEC"
+    getent hosts example.com >/dev/null 2>&1 && echo "DNS : OK" || echo "DNS : ÉCHEC"
 
-    echo "=== Top 5 processus (mémoire) ==="
+    # Top 5 processus (mémoire)
+    echo "== Processus (top 5 mémoire) =="
     ps -eo pid,user,%mem,comm --sort=-%mem | head -n 6
 } > "$RAPPORT"
 
